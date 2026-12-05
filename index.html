@@ -50,6 +50,12 @@
         .news-video-wrapper { max-width: 900px; margin: 0 auto 3rem auto; border-radius: 1rem; overflow: hidden; background: #0a0a0a; border: 1px solid rgba(255,255,255,0.05); }
         .video-ratio { position: relative; padding-bottom: 56.25%; height: 0; }
         .video-ratio iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .yt-facade { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
+        .yt-facade img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.3s ease; }
+        .yt-facade:hover img { opacity: 1; }
+        .yt-play { position: absolute; top: 50%; left: 50%; width: 68px; height: 68px; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(20, 20, 20, 0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2); transition: transform 0.3s ease, background 0.3s ease; }
+        .yt-play::after { content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%); border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #fff; }
+        .yt-facade:hover .yt-play { transform: translate(-50%, -50%) scale(1.08); background: rgba(40, 40, 40, 0.7); }
 
         .releases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2.5rem; max-width: 1300px; margin: 0 auto; }
         .release-card { background: rgba(255,255,255,0.03); border-radius: 0.5rem; overflow: hidden; transition: all 0.4s ease; border: 1px solid rgba(255,255,255,0.05); cursor: pointer; }
@@ -155,14 +161,20 @@
         <div class="max-w-4xl mx-auto">
             <h2 class="text-3xl font-light tracking-[0.3em] uppercase text-center mb-12">News</h2>
             <div class="text-center mb-6">
-                <p class="text-[10px] uppercase tracking-[0.5em] text-white/40 mb-2">New Single · Out 30.10</p>
+                <p class="text-[10px] uppercase tracking-[0.5em] text-white/40 mb-2">New Set · Live 2026</p>
+                <h3 class="text-xl md:text-2xl font-light uppercase tracking-[0.3em] text-white/80">The Dead Sea</h3>
+                <a href="https://soundcloud.com/mozesofc/mozes-live-set-at-the-dead-sea" target="_blank" class="inline-block mt-4 text-[10px] uppercase tracking-[0.4em] text-white/40 hover:text-white transition-all">Listen on SoundCloud</a>
+            </div>
+            <div class="news-video-wrapper"><div class="video-ratio" data-yt="zSUWkukPINI"></div></div>
+            <div class="text-center mb-6">
+                <p class="text-[10px] uppercase tracking-[0.5em] text-white/40 mb-2">New Single · Out Now</p>
                 <h3 class="text-xl md:text-2xl font-light uppercase tracking-[0.3em] text-white/80">See The Love</h3>
             </div>
-            <div class="news-video-wrapper"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/A0UyPr_Xvaw" frameborder="0" allowfullscreen></iframe></div></div>
-            <div class="news-video-wrapper"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/S1ziBNFiM2I" frameborder="0" allowfullscreen></iframe></div></div>
-            <div class="news-video-wrapper"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/yng3GffPK_U" frameborder="0" allowfullscreen></iframe></div></div>
-            <div class="news-video-wrapper"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/kO8ylPtWT14" frameborder="0" allowfullscreen></iframe></div></div>
-            <div class="news-video-wrapper"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/NNAMMayVLFg" frameborder="0" allowfullscreen></iframe></div></div>
+            <div class="news-video-wrapper"><div class="video-ratio" data-yt="A0UyPr_Xvaw"></div></div>
+            <div class="news-video-wrapper"><div class="video-ratio" data-yt="S1ziBNFiM2I"></div></div>
+            <div class="news-video-wrapper"><div class="video-ratio" data-yt="yng3GffPK_U"></div></div>
+            <div class="news-video-wrapper"><div class="video-ratio" data-yt="kO8ylPtWT14"></div></div>
+            <div class="news-video-wrapper"><div class="video-ratio" data-yt="NNAMMayVLFg"></div></div>
         </div>
     </div>
 
@@ -198,7 +210,7 @@
 
     <script>
         const tracks = [
-            { src: "image22.jpg", title: "Mozes - See The Love", ytId: "A0UyPr_Xvaw" },
+            { src: "image22.jpg", title: "Mozes - See The Love", ytId: "A0UyPr_Xvaw", sp: "https://open.spotify.com/album/3E0UPem57DBPKYCohEUK0e", sc: "https://soundcloud.com/mozesofc/mozes-see-the-love-extended" },
             { src: "image21.jpg", title: "Mozes - End Of Time", ytId: "S1ziBNFiM2I", sp: "https://open.spotify.com/album/1TzzXVyNanpbujIlYUmTTz?si=Ok23nXBUQ1SkZcqwjzuruA" },
             { src: "https://raw.githubusercontent.com/Mozesofc/Mozes/main/image1.jpg", title: "Mozes - BALAGAN", ytId: "yng3GffPK_U", sp: "https://open.spotify.com/track/7smNpdIQgFXMevlfRpALPl", sc: "https://soundcloud.com/mozesofc/mozes-balagan" },
             { src: "https://raw.githubusercontent.com/Mozesofc/Mozes/main/image2.jpg", title: "Cosmic Gate - Brave (Mozes Remix)", ytId: "kO8ylPtWT14", sp: "https://open.spotify.com/track/4L0swo2Q5bgMFt7QLW2VLJ" },
@@ -229,6 +241,18 @@
         const scrollIndicator = document.getElementById('scrollIndicator');
         const scrollArea = document.getElementById('scrollArea');
         const bottomNav = document.querySelector('.bottom-nav');
+
+        document.querySelectorAll('#news-page [data-yt]').forEach(box => {
+            const id = box.dataset.yt;
+            box.innerHTML = `<button class="yt-facade" aria-label="Play video"><img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="" loading="lazy"><span class="yt-play"></span></button>`;
+            const img = box.querySelector('img');
+            const fallback = () => { img.onload = img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+            img.onerror = fallback;
+            img.onload = () => { if (img.naturalWidth <= 120) fallback(); };
+            box.querySelector('button').onclick = () => {
+                box.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            };
+        });
 
         tracks.forEach((_, i) => {
             const sec = document.createElement('div');
