@@ -49,6 +49,8 @@
 
         .news-video-wrapper { max-width: 900px; margin: 0 auto 3rem auto; border-radius: 1rem; overflow: hidden; background: #0a0a0a; border: 1px solid rgba(255,255,255,0.05); }
         .video-ratio { position: relative; padding-bottom: 56.25%; height: 0; }
+        .news-insta { max-width: 400px; }
+        .news-insta iframe { display: block; width: 100%; height: 680px; border: 0; }
         .news-cover { max-width: 520px; }
         .news-short { max-width: 360px; }
         .news-short .video-ratio { padding-bottom: 177.78%; }
@@ -169,11 +171,11 @@
             </div>
             <div class="news-video-wrapper news-cover"><img src="image24.jpg" class="w-full aspect-square object-cover" alt="Mozes - Everything Is Free"></div>
             <div class="text-center mb-6">
-                <p class="text-[10px] uppercase tracking-[0.5em] text-white/40 mb-2">Six Tracks · One Year</p>
-                <h3 class="text-xl md:text-2xl font-light uppercase tracking-[0.3em] text-white/80">Recap 2026</h3>
+                <h3 class="text-xl md:text-2xl font-light uppercase tracking-[0.3em] text-white/80" dir="ltr">2026 Recap</h3>
                 <a href="https://www.instagram.com/p/DhbL2gRDpvF/" target="_blank" class="inline-block mt-4 text-[10px] uppercase tracking-[0.4em] text-white/40 hover:text-white transition-all">Full Recap on Instagram</a>
             </div>
-            <div class="news-video-wrapper news-short"><div class="video-ratio" data-yt="1ebnaLHLsrk" data-thumb="oar2"></div></div>
+            <div class="news-video-wrapper news-short"><div class="video-ratio" data-yt="1ebnaLHLsrk" data-poster="recap2026.jpg"></div></div>
+            <div class="news-video-wrapper news-insta"><iframe id="instaRecap" src="https://www.instagram.com/p/DhbL2gRDpvF/embed/" title="Mozes 2026 Recap on Instagram" loading="lazy" scrolling="no" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
             <div class="text-center mb-6">
                 <p class="text-[10px] uppercase tracking-[0.5em] text-white/40 mb-2">New Set · Live 2026</p>
                 <h3 class="text-xl md:text-2xl font-light uppercase tracking-[0.3em] text-white/80">The Dead Sea</h3>
@@ -261,7 +263,7 @@
 
         document.querySelectorAll('#news-page [data-yt]').forEach(box => {
             const id = box.dataset.yt;
-            box.innerHTML = `<button class="yt-facade" aria-label="Play video"><img src="https://i.ytimg.com/vi/${id}/${box.dataset.thumb || 'maxresdefault'}.jpg" alt="" loading="lazy"><span class="yt-play"></span></button>`;
+            box.innerHTML = `<button class="yt-facade" aria-label="Play video"><img src="${box.dataset.poster || `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}" alt="" loading="lazy"><span class="yt-play"></span></button>`;
             const img = box.querySelector('img');
             const fallback = () => { img.onload = img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
             img.onerror = fallback;
@@ -269,6 +271,15 @@
             box.querySelector('button').onclick = () => {
                 box.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
             };
+        });
+
+        window.addEventListener('message', e => {
+            const insta = document.getElementById('instaRecap');
+            if (e.origin !== 'https://www.instagram.com' || e.source !== insta.contentWindow) return;
+            try {
+                const msg = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+                if (msg.type === 'MEASURE' && msg.details.height > 0) insta.style.height = msg.details.height + 'px';
+            } catch (err) {}
         });
 
         tracks.forEach((_, i) => {
