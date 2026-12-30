@@ -49,6 +49,9 @@
 
         .news-video-wrapper { max-width: 900px; margin: 0 auto 3rem auto; border-radius: 1rem; overflow: hidden; background: #0a0a0a; border: 1px solid rgba(255,255,255,0.05); }
         .video-ratio { position: relative; padding-bottom: 56.25%; height: 0; }
+        .news-cover { max-width: 520px; }
+        .news-short { max-width: 360px; }
+        .news-short .video-ratio { padding-bottom: 177.78%; }
         .video-ratio iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
         .yt-facade { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
         .yt-facade img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.3s ease; }
@@ -161,6 +164,17 @@
         <div class="max-w-4xl mx-auto">
             <h2 class="text-3xl font-light tracking-[0.3em] uppercase text-center mb-12">News</h2>
             <div class="text-center mb-6">
+                <p class="text-[10px] uppercase tracking-[0.5em] text-white/40 mb-2">New Single · Out 1.1.27</p>
+                <h3 class="text-xl md:text-2xl font-light uppercase tracking-[0.3em] text-white/80">Everything Is Free</h3>
+            </div>
+            <div class="news-video-wrapper news-cover"><img src="image24.jpg" class="w-full aspect-square object-cover" alt="Mozes - Everything Is Free"></div>
+            <div class="text-center mb-6">
+                <p class="text-[10px] uppercase tracking-[0.5em] text-white/40 mb-2">Six Tracks · One Year</p>
+                <h3 class="text-xl md:text-2xl font-light uppercase tracking-[0.3em] text-white/80">Recap 2026</h3>
+                <a href="https://www.instagram.com/p/DhbL2gRDpvF/" target="_blank" class="inline-block mt-4 text-[10px] uppercase tracking-[0.4em] text-white/40 hover:text-white transition-all">Full Recap on Instagram</a>
+            </div>
+            <div class="news-video-wrapper news-short"><div class="video-ratio" data-yt="1ebnaLHLsrk" data-thumb="oar2"></div></div>
+            <div class="text-center mb-6">
                 <p class="text-[10px] uppercase tracking-[0.5em] text-white/40 mb-2">New Set · Live 2026</p>
                 <h3 class="text-xl md:text-2xl font-light uppercase tracking-[0.3em] text-white/80">The Dead Sea</h3>
                 <a href="https://soundcloud.com/mozesofc/mozes-live-set-at-the-dead-sea" target="_blank" class="inline-block mt-4 text-[10px] uppercase tracking-[0.4em] text-white/40 hover:text-white transition-all">Listen on SoundCloud</a>
@@ -200,6 +214,7 @@
             <h3 id="modalTitle" class="text-xs tracking-[0.2em] font-light uppercase text-white/80"></h3>
             <div class="aspect-video w-full rounded-lg overflow-hidden bg-black">
                 <iframe id="ytPlayer" class="w-full h-full" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                <img id="modalCover" class="w-full h-full object-contain" style="display: none" src="" alt="">
             </div>
             <div class="grid grid-cols-2 gap-4">
                 <a id="spLink" href="#" target="_blank" class="track-btn">Spotify</a>
@@ -210,7 +225,9 @@
 
     <script>
         const tracks = [
+            { src: "image24.jpg", title: "Mozes - Everything Is Free", sp: "https://open.spotify.com/artist/4uRpFQ2D51xyz2O4V9pqon" },
             { src: "image22.jpg", title: "Mozes - See The Love", ytId: "A0UyPr_Xvaw", sp: "https://open.spotify.com/album/3E0UPem57DBPKYCohEUK0e", sc: "https://soundcloud.com/mozesofc/mozes-see-the-love-extended" },
+            { src: "image23.jpg", title: "Mozes - Ring The Alarm", ytId: "cCZuFYT1XrA", sp: "https://open.spotify.com/album/54E7RYJixddJHXU0QA7EA9", sc: "https://soundcloud.com/mozesofc/mozes-ring-the-alarm" },
             { src: "image21.jpg", title: "Mozes - End Of Time", ytId: "S1ziBNFiM2I", sp: "https://open.spotify.com/album/1TzzXVyNanpbujIlYUmTTz?si=Ok23nXBUQ1SkZcqwjzuruA" },
             { src: "https://raw.githubusercontent.com/Mozesofc/Mozes/main/image1.jpg", title: "Mozes - BALAGAN", ytId: "yng3GffPK_U", sp: "https://open.spotify.com/track/7smNpdIQgFXMevlfRpALPl", sc: "https://soundcloud.com/mozesofc/mozes-balagan" },
             { src: "https://raw.githubusercontent.com/Mozesofc/Mozes/main/image2.jpg", title: "Cosmic Gate - Brave (Mozes Remix)", ytId: "kO8ylPtWT14", sp: "https://open.spotify.com/track/4L0swo2Q5bgMFt7QLW2VLJ" },
@@ -244,7 +261,7 @@
 
         document.querySelectorAll('#news-page [data-yt]').forEach(box => {
             const id = box.dataset.yt;
-            box.innerHTML = `<button class="yt-facade" aria-label="Play video"><img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="" loading="lazy"><span class="yt-play"></span></button>`;
+            box.innerHTML = `<button class="yt-facade" aria-label="Play video"><img src="https://i.ytimg.com/vi/${id}/${box.dataset.thumb || 'maxresdefault'}.jpg" alt="" loading="lazy"><span class="yt-play"></span></button>`;
             const img = box.querySelector('img');
             const fallback = () => { img.onload = img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
             img.onerror = fallback;
@@ -373,7 +390,10 @@
         function openModal(idx) {
             const t = tracks[idx];
             document.getElementById('modalTitle').innerText = t.title;
-            document.getElementById('ytPlayer').src = `https://www.youtube.com/embed/${t.ytId}?autoplay=1`;
+            document.getElementById('ytPlayer').src = t.ytId ? `https://www.youtube.com/embed/${t.ytId}?autoplay=1` : '';
+            document.getElementById('ytPlayer').style.display = t.ytId ? '' : 'none';
+            document.getElementById('modalCover').src = t.src;
+            document.getElementById('modalCover').style.display = t.ytId ? 'none' : '';
             document.getElementById('spLink').href = t.sp || '#';
             document.getElementById('scLink').href = t.sc || 'https://soundcloud.com/mozesofc';
             document.getElementById('modal').classList.add('active');
